@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Para Alejandra 🌻</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#F5C518;--gold2:#D4A017;--gold3:#FFA500;
+  --brown:#2E1200;--brown2:#6B3A0F;--brown3:#A0622A;
+  --cream:#FFFDF0;--green1:#1E4010;--green2:#2E6018;--green3:#4A8A28;
+  --sky1:#1a5276;--sky2:#2e86c1;--sky3:#7fb3d3;--sky4:#d6eaf8;--sky5:#fef9e7;
+}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{background:#000;font-family:'Lato',sans-serif;overflow-x:hidden;cursor:none;}
+
+/* ── CUSTOM CURSOR ── */
+#cursor{
+  position:fixed;width:20px;height:20px;
+  background:rgba(245,197,24,0.8);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .1s ease,background .2s;
+  mix-blend-mode:screen;
+}
+#cursor-trail{
+  position:fixed;width:8px;height:8px;
+  background:rgba(245,197,24,0.4);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:left .12s ease,top .12s ease;
+}
+
+/* ── PROGRESS BAR ── */
+#progress{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold3));
+  z-index:1000;width:0%;transition:width .1s;
+}
+
+/* ── FALLING PETALS ── */
+.petal{
+  position:fixed;top:-40px;pointer-events:none;
+  z-index:500;font-size:18px;
+  animation:petalFall linear infinite;
+  opacity:0;
+}
+@keyframes petalFall{
+  0%  {opacity:0;  transform:translateY(0)   rotate(0deg)   translateX(0);}
+  5%  {opacity:1;}
+  90% {opacity:.7;}
+  100%{opacity:0;  transform:translateY(105vh) rotate(400deg) translateX(40px);}
+}
+
+/* ════════════════════════════════════
+   SCENE 1 — NIGHT SKY INTRO
+════════════════════════════════════ */
+#s1{
+  position:relative;width:100%;height:100vh;
+  background:radial-gradient(ellipse at 50% 40%,#0d2137 0%,#050e1a 60%,#020810 100%);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+#stars-canvas{position:absolute;inset:0;z-index:0;}
+.s1-content{
+  position:relative;z-index:10;
+  text-align:center;padding:0 24px;
+}
+.s1-eyebrow{
+  font-size:clamp(10px,1.8vw,13px);letter-spacing:5px;
+  text-transform:uppercase;color:var(--gold);
+  opacity:0;animation:fadeDown .8s 0.5s ease forwards;
+}
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-15px);}
+  to  {opacity:1;transform:translateY(0);}
+}
+.s1-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(56px,14vw,130px);
+  color:#fff;line-height:1;
+  opacity:0;animation:fadeUp 1s 1s ease forwards;
+  text-shadow:0 0 60px rgba(245,197,24,.3),0 0 120px rgba(245,197,24,.1);
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to  {opacity:1;transform:translateY(0);}
+}
+.s1-sub{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(14px,2.5vw,22px);color:rgba(255,255,255,0.65);
+  margin-top:14px;
+  opacity:0;animation:fadeUp .8s 1.8s ease forwards;
+}
+.s1-date{
+  font-size:clamp(11px,1.5vw,14px);letter-spacing:4px;
+  color:rgba(245,197,24,0.6);margin-top:20px;
+  opacity:0;animation:fadeUp .8s 2.4s ease forwards;
+}
+.scroll-hint{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;animation:fadeUp .8s 3s ease forwards;z-index:10;
+}
+.scroll-hint span{font-size:11px;letter-spacing:3px;color:rgba(255,255,255,.4);text-transform:uppercase;}
+.chevron{
+  width:24px;height:24px;
+  border-right:2px solid rgba(245,197,24,.5);
+  border-bottom:2px solid rgba(245,197,24,.5);
+  transform:rotate(45deg);
+  animation:chevBounce 1.4s ease-in-out infinite;
+}
+@keyframes chevBounce{
+  0%,100%{transform:rotate(45deg) translateY(0);}
+  50%    {transform:rotate(45deg) translateY(8px);}
+}
+
+/* ════════════════════════════════════
+   SCENE 2 — DAWN / MAESTRA
+════════════════════════════════════ */
+#s2{
+  position:relative;width:100%;height:100vh;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+#dawn-canvas{position:absolute;inset:0;z-index:0;}
+.s2-content{
+  position:relative;z-index:10;text-align:center;
+  padding:0 clamp(20px,6vw,80px);max-width:780px;
+}
+.badge{
+  display:inline-block;
+  background:rgba(245,197,24,0.15);
+  border:1px solid rgba(245,197,24,0.4);
+  color:var(--gold);
+  font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  padding:6px 20px;border-radius:30px;margin-bottom:20px;
+  backdrop-filter:blur(4px);
+}
+.s2-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,6vw,62px);
+  color:#fff;line-height:1.15;margin-bottom:20px;
+  text-shadow:0 2px 20px rgba(0,0,0,0.5);
+}
+.s2-body{
+  font-size:clamp(15px,2vw,18px);line-height:1.9;
+  color:rgba(255,255,255,0.82);max-width:640px;margin:0 auto;
+}
+em{color:var(--gold);font-style:normal;}
+
+/* ════════════════════════════════════
+   SCENE 3 — SUNFLOWER FIELD
+════════════════════════════════════ */
+#s3{
+  position:relative;width:100%;min-height:100vh;
+  overflow:hidden;
+  background:linear-gradient(180deg,#87CEEB 0%,#b8dff0 30%,#d4eecc 55%,#4A8A28 65%,#2E6018 80%,#1E4010 100%);
+}
+#sf-canvas{position:absolute;inset:0;z-index:0;}
+.s3-overlay{
+  position:relative;z-index:10;
+  display:flex;flex-direction:column;align-items:center;
+  padding:clamp(60px,10vh,100px) clamp(20px,6vw,80px) clamp(80px,14vh,160px);
+  gap:28px;text-align:center;
+}
+.s3-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,5vw,50px);
+  color:#fff;text-shadow:0 2px 20px rgba(0,0,0,0.4);
+  background:rgba(30,64,16,0.35);backdrop-filter:blur(6px);
+  padding:16px 32px;border-radius:16px;
+  border:1px solid rgba(255,255,255,0.15);
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;width:100%;max-width:920px;margin:0 auto;
+}
+.card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:20px;padding:26px 22px;
+  opacity:0;transform:translateY(35px) scale(.96);
+  transition:opacity .6s ease,transform .6s ease,box-shadow .3s;
+  cursor:default;
+}
+.card:hover{
+  box-shadow:0 12px 40px rgba(245,197,24,.2);
+  transform:translateY(-4px) scale(1.01)!important;
+}
+.card.vis{opacity:1;transform:translateY(0) scale(1);}
+.card-ico{font-size:30px;margin-bottom:12px;}
+.card-t{font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);margin-bottom:8px;}
+.card-b{font-size:14px;line-height:1.75;color:rgba(255,255,255,.8);}
+
+/* ════════════════════════════════════
+   SCENE 4 — POEM PARALLAX
+════════════════════════════════════ */
+#s4{
+  position:relative;width:100%;min-height:100vh;
+  background:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(60px,10vh,120px) clamp(20px,8vw,120px);
+  overflow:hidden;
+}
+.poem-bg{
+  position:absolute;inset:0;z-index:0;
+  background:radial-gradient(ellipse at 80% 20%,rgba(245,197,24,.12) 0%,transparent 60%),
+             radial-gradient(ellipse at 20% 80%,rgba(245,197,24,.08) 0%,transparent 50%);
+}
+/* animated watermark sunflowers */
+.wm-sf{
+  position:absolute;font-size:clamp(80px,15vw,160px);opacity:.06;
+  animation:wmsway 6s ease-in-out infinite;z-index:0;pointer-events:none;
+}
+@keyframes wmsway{0%,100%{transform:rotate(-8deg);}50%{transform:rotate(8deg);}}
+.s4-inner{
+  position:relative;z-index:5;display:flex;
+  flex-direction:column;align-items:center;gap:32px;
+  max-width:700px;width:100%;text-align:center;
+}
+.s4-tag{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold2);font-weight:700;}
+.s4-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(26px,5vw,48px);color:var(--brown);
+}
+.poem-card{
+  background:#fff;
+  border-left:4px solid var(--gold);
+  border-radius:0 20px 20px 0;
+  padding:clamp(24px,4vw,44px) clamp(24px,5vw,52px);
+  box-shadow:0 8px 40px rgba(0,0,0,.07);
+  font-family:'Playfair Display',serif;
+  font-style:italic;font-size:clamp(15px,2vw,19px);
+  line-height:2.1;color:var(--brown2);
+  text-align:left;
+  opacity:0;transform:translateX(-30px);
+  transition:opacity .9s ease,transform .9s ease;
+}
+.poem-card.vis{opacity:1;transform:translateX(0);}
+.poem-line{
+  display:block;
+  opacity:0;transform:translateX(-10px);
+  transition:opacity .5s ease,transform .5s ease;
+}
+.poem-line.vis{opacity:1;transform:translateX(0);}
+.poem-break{display:block;height:1.2em;}
+
+/* ════════════════════════════════════
+   SCENE 5 — GOLDEN FINALE
+════════════════════════════════════ */
+#s5{
+  position:relative;width:100%;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:clamp(60px,10vh,120px) clamp(20px,8vw,100px);
+  overflow:hidden;
+}
+#finale-canvas{position:absolute;inset:0;z-index:0;}
+.s5-content{
+  position:relative;z-index:10;
+  display:flex;flex-direction:column;align-items:center;gap:24px;
+  max-width:700px;
+}
+.s5-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,8vw,80px);
+  color:var(--brown);line-height:1.1;
+}
+.s5-body{
+  font-size:clamp(15px,2.2vw,19px);
+  line-height:1.9;color:var(--brown2);max-width:560px;
+}
+.s5-firma{
+  font-family:'Playfair Display',serif;
+  font-style:italic;font-size:clamp(18px,3.5vw,32px);
+  color:var(--brown);margin-top:10px;
+}
+.s5-hearts{
+  font-size:clamp(24px,5vw,44px);
+  letter-spacing:10px;
+  animation:heartbeat 1.6s ease-in-out infinite;
+}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1);}
+  14%    {transform:scale(1.15);}
+  28%    {transform:scale(1);}
+  42%    {transform:scale(1.1);}
+}
+
+/* ── FADE UP UTILITY ── */
+.fu{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.fu.vis{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .cards{grid-template-columns:1fr;}
+  .poem-card{padding:22px 22px;font-size:15px;}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  .fu,.card,.poem-card,.poem-line{opacity:1!important;transform:none!important;}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+<div id="progress"></div>
+
+<!-- ════ SCENE 1 ════ -->
+<section id="s1">
+  <canvas id="stars-canvas"></canvas>
+  <div class="s1-content">
+    <p class="s1-eyebrow">🌻 Día del Maestro · Un regalo especial 🌻</p>
+    <h1 class="s1-name">Alejandra</h1>
+    <p class="s1-sub">esto es para ti, con todo mi corazón</p>
+    <p class="s1-date">✦ para la maestra más especial del mundo ✦</p>
+  </div>
+  <div class="scroll-hint">
+    <span>descubre tu sorpresa</span>
+    <div class="chevron"></div>
+  </div>
+</section>
+
+<!-- ════ SCENE 2 ════ -->
+<section id="s2">
+  <canvas id="dawn-canvas"></canvas>
+  <div class="s2-content">
+    <div class="badge fu">✨ para la mejor maestra ✨</div>
+    <h2 class="s2-title fu">Eres mucho más<br>que una maestra</h2>
+    <p class="s2-body fu">
+      Ser maestra no es solo pararse frente a un grupo y explicar lecciones,
+      Alejandra. Es entrar cada mañana con el alma lista para dar,
+      para escuchar, para <em>transformar</em>.
+      Tus alumnos no solo aprenden contigo — te llevan para siempre.
+    </p>
+    <p class="s2-body fu" style="margin-top:18px">
+      Yo tengo la fortuna de conocer a la persona detrás de esa vocación,
+      y me enamoro de ella <em>todos los días</em>.
+      Hoy el mundo te celebra. Yo te celebro cada momento.
+    </p>
+  </div>
+</section>
+
+<!-- ════ SCENE 3 ════ -->
+<section id="s3">
+  <canvas id="sf-canvas"></canvas>
+  <div class="s3-overlay">
+    <h2 class="s3-title fu">Por qué eres increíble, Ale</h2>
+    <div class="cards">
+      <div class="card" data-d="0">
+        <div class="card-ico">🌻</div>
+        <div class="card-t">Tu paciencia es un superpoder</div>
+        <div class="card-b">Tienes la capacidad de explicar las cosas con calma, una y otra vez, sin perder esa sonrisa. Eso, Alejandra, no lo tiene cualquiera.</div>
+      </div>
+      <div class="card" data-d="120">
+        <div class="card-ico">💛</div>
+        <div class="card-t">Tu sonrisa cambia cualquier día</div>
+        <div class="card-b">Como un girasol que voltea al sol, contigo siempre hay luz. Llegas y el ambiente cambia — eso es magia pura.</div>
+      </div>
+      <div class="card" data-d="240">
+        <div class="card-ico">📚</div>
+        <div class="card-t">Amas profundamente lo que haces</div>
+        <div class="card-b">Se nota en cada detalle: cómo preparas tus clases, cómo recuerdas a cada alumno, cómo hablas de tu trabajo con orgullo genuino.</div>
+      </div>
+      <div class="card" data-d="360">
+        <div class="card-ico">🦋</div>
+        <div class="card-t">Transformas vidas sin saberlo</div>
+        <div class="card-b">Siembras semillas que no siempre ves florecer. Pero florecen, Ale. Cada alumno que pasa por tu salón sale mejor de como entró.</div>
+      </div>
+      <div class="card" data-d="480">
+        <div class="card-ico">🌟</div>
+        <div class="card-t">Eres completamente auténtica</div>
+        <div class="card-b">No pones máscaras. Eres tú, siempre — honesta, apasionada, directa. Con ese corazón enorme que me tiene completamente rendido.</div>
+      </div>
+      <div class="card" data-d="600">
+        <div class="card-ico">❤️</div>
+        <div class="card-t">Me haces mejor persona</div>
+        <div class="card-b">Con tu ejemplo me enseñas a ser más paciente, más generoso, más presente. Sin darte cuenta, sigues enseñando en casa también.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SCENE 4 ════ -->
+<section id="s4">
+  <div class="poem-bg"></div>
+  <div class="wm-sf" style="top:-30px;right:-40px;transform:rotate(15deg)">🌻</div>
+  <div class="wm-sf" style="bottom:-20px;left:-30px;transform:rotate(-20deg);animation-delay:-3s">🌻</div>
+  <div class="s4-inner">
+    <p class="s4-tag fu">✍️ escrito solo para ti</p>
+    <h2 class="s4-title fu">Un poema, Alejandra</h2>
+    <div style="width:50px;height:3px;background:var(--gold);border-radius:2px;" class="fu"></div>
+    <div class="poem-card" id="poem">
+      <span class="poem-line">Eres girasol de campo abierto,</span>
+      <span class="poem-line">que mira al sol sin miedo ni desvelo,</span>
+      <span class="poem-line">con raíces hondas en lo que es cierto</span>
+      <span class="poem-line">y pétalos dorados como el cielo.</span>
+      <span class="poem-break"></span>
+      <span class="poem-line">Enseñas con el alma cada día,</span>
+      <span class="poem-line">regalas luz a quien apenas ve,</span>
+      <span class="poem-line">y en medio de tu bella valentía</span>
+      <span class="poem-line">me enseñaste también a quererte a mí.</span>
+      <span class="poem-break"></span>
+      <span class="poem-line">Hoy el mundo te dice: gracias, maestra —</span>
+      <span class="poem-line">yo te digo: gracias por existir.</span>
+      <span class="poem-line">Por ser mi norte, mi canción, mi orquesta,</span>
+      <span class="poem-line">mi razón de sonreír y de vivir.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SCENE 5 ════ -->
+<section id="s5">
+  <canvas id="finale-canvas"></canvas>
+  <div class="s5-content">
+    <div class="s5-hearts fu">🌻 💛 🌻</div>
+    <h2 class="s5-title fu">Feliz Día,<br>mi amor</h2>
+    <div style="width:50px;height:3px;background:var(--brown2);border-radius:2px;" class="fu"></div>
+    <p class="s5-body fu">
+      Que este día te llegue lleno de flores, de abrazos y de todo el reconocimiento
+      que mereces. No solo hoy — siempre. Porque eres un regalo para todos
+      los que tenemos la suerte de tenerte cerca.
+    </p>
+    <p class="s5-firma fu">Con todo mi amor,<br>tu persona favorita 💛</p>
+  </div>
+</section>
+
+<script>
+/* ══════════════════════════════════════════
+   CURSOR
+══════════════════════════════════════════ */
+const cur = document.getElementById('cursor');
+const curT = document.getElementById('cursor-trail');
+let mx=0,my=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+});
+setInterval(()=>{
+  curT.style.left=mx+'px'; curT.style.top=my+'px';
+},50);
+
+/* ══════════════════════════════════════════
+   PROGRESS BAR
+══════════════════════════════════════════ */
+window.addEventListener('scroll',()=>{
+  const pct = window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  document.getElementById('progress').style.width=pct+'%';
+});
+
+/* ══════════════════════════════════════════
+   SCENE 1 — STARFIELD
+══════════════════════════════════════════ */
+(function(){
+  const c=document.getElementById('stars-canvas');
+  const ctx=c.getContext('2d');
+  let W,H,stars=[];
+  function resize(){
+    W=c.width=window.innerWidth;
+    H=c.height=window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  // create stars
+  for(let i=0;i<280;i++){
+    stars.push({
+      x:Math.random(),y:Math.random(),
+      r:Math.random()*1.8+.3,
+      a:Math.random(),da:(Math.random()-.5)*.008,
+      speed:Math.random()*.0002+.0001
+    });
+  }
+
+  // shooting star state
+  let ss=null,ssTimer=0;
+  function newSS(){
+    ss={x:Math.random()*.6,y:Math.random()*.4,len:Math.random()*80+60,angle:Math.PI/4+Math.random()*.3,a:1};
+  }
+
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    // stars
+    stars.forEach(s=>{
+      s.a+=s.da;
+      if(s.a<=0||s.a>=1)s.da*=-1;
+      s.y+=s.speed;
+      if(s.y>1)s.y=0;
+      ctx.beginPath();
+      ctx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${s.a})`;
+      ctx.fill();
+    });
+
+    // shooting star
+    ssTimer+=t;
+    if(ssTimer>4000){ssTimer=0;newSS();}
+    if(ss){
+      ctx.save();
+      const grd=ctx.createLinearGradient(
+        ss.x*W,ss.y*H,
+        ss.x*W+Math.cos(ss.angle)*ss.len,
+        ss.y*H+Math.sin(ss.angle)*ss.len
+      );
+      grd.addColorStop(0,`rgba(255,240,150,${ss.a})`);
+      grd.addColorStop(1,'rgba(255,240,150,0)');
+      ctx.strokeStyle=grd; ctx.lineWidth=1.5;
+      ctx.beginPath();
+      ctx.moveTo(ss.x*W,ss.y*H);
+      ctx.lineTo(ss.x*W+Math.cos(ss.angle)*ss.len,ss.y*H+Math.sin(ss.angle)*ss.len);
+      ctx.stroke(); ctx.restore();
+      ss.x+=Math.cos(ss.angle)*.004;
+      ss.y+=Math.sin(ss.angle)*.004;
+      ss.a-=.02;
+      if(ss.a<=0)ss=null;
+    }
+  }
+
+  let last=0;
+  (function loop(ts){
+    draw(ts-last); last=ts;
+    requestAnimationFrame(loop);
+  })(0);
+})();
+
+/* ══════════════════════════════════════════
+   SCENE 2 — DAWN CANVAS
+══════════════════════════════════════════ */
+(function(){
+  const c=document.getElementById('dawn-canvas');
+  const ctx=c.getContext('2d');
+  let W,H,t=0;
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // animated sky gradient
+    const p=(Math.sin(t*.0005)+1)/2;
+    const topC=`hsl(${220+p*20},${60+p*20}%,${15+p*25}%)`;
+    const botC=`hsl(${25+p*15},${70+p*20}%,${35+p*30}%)`;
+    const grd=ctx.createLinearGradient(0,0,0,H);
+    grd.addColorStop(0,topC);
+    grd.addColorStop(.5,`hsl(${200+p*30},50%,${25+p*35}%)`);
+    grd.addColorStop(1,botC);
+    ctx.fillStyle=grd; ctx.fillRect(0,0,W,H);
+
+    // horizon glow
+    const hg=ctx.createRadialGradient(W*.5,H*.65,0,W*.5,H*.65,W*.45);
+    hg.addColorStop(0,`rgba(245,197,24,${.15+p*.15})`);
+    hg.addColorStop(1,'rgba(245,197,24,0)');
+    ctx.fillStyle=hg; ctx.fillRect(0,0,W,H);
+
+    // subtle clouds
+    function cloud(x,y,w,h,a){
+      ctx.save();
+      ctx.globalAlpha=a;
+      ctx.fillStyle='rgba(255,255,255,0.12)';
+      ctx.beginPath();
+      ctx.ellipse(x,y,w,h,0,0,Math.PI*2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(x-w*.3,y+h*.2,w*.6,h*.8,0,0,Math.PI*2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(x+w*.35,y+h*.15,w*.55,h*.75,0,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+    cloud(W*.15+Math.sin(t*.0002)*20,H*.2,80,28,.7);
+    cloud(W*.75+Math.cos(t*.00015)*15,H*.15,110,34,.6);
+    cloud(W*.5+Math.sin(t*.00025)*10,H*.28,90,30,.5);
+
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ══════════════════════════════════════════
+   SCENE 3 — SUNFLOWER FIELD CANVAS
+══════════════════════════════════════════ */
+(function(){
+  const c=document.getElementById('sf-canvas');
+  const ctx=c.getContext('2d');
+  let W,H,t=0,flowers=[];
+  function resize(){
+    W=c.width=window.innerWidth;
+    H=c.height=window.innerHeight*1.5; // taller for min-height section
+  }
+  resize(); window.addEventListener('resize',resize);
+
+  function buildFlowers(){
+    flowers=[];
+    const N=window.innerWidth<600?12:20;
+    for(let i=0;i<N;i++){
+      flowers.push({
+        x: .02+Math.random()*.96,
+        stemH: .15+Math.random()*.18,
+        size: .025+Math.random()*.025,
+        phase: Math.random()*Math.PI*2,
+        speed: .3+Math.random()*.4,
+        color: Math.random()>.3?'#FFD700':'#FFC200',
+        disc: Math.random()>.5?'#3a1800':'#5a2800'
+      });
+    }
+  }
+  buildFlowers();
+  window.addEventListener('resize',buildFlowers);
+
+  // Sun
+  function drawSun(){
+    const sx=W*.12,sy=H*.06,sr=Math.min(W,H)*.06;
+    const g=ctx.createRadialGradient(sx,sy,0,sx,sy,sr*2.5);
+    g.addColorStop(0,'rgba(255,255,200,1)');
+    g.addColorStop(.3,'rgba(255,215,0,.8)');
+    g.addColorStop(1,'rgba(255,165,0,0)');
+    ctx.fillStyle=g; ctx.beginPath();
+    ctx.arc(sx,sy,sr*2.5,0,Math.PI*2); ctx.fill();
+  }
+
+  // Clouds
+  function drawCloud(x,y,w){
+    ctx.save(); ctx.globalAlpha=.6;
+    ctx.fillStyle='rgba(255,255,255,0.75)';
+    [[-w*.3,h*.6,w*.55,h*.7],[0,0,w,h],[w*.35,h*.3,w*.6,h*.8]].forEach(([dx,dy,rw,rh])=>{
+      ctx.beginPath();
+      ctx.ellipse(x+dx,y+dy,rw,rh,0,0,Math.PI*2);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+  const h=30; // cloud nominal height
+
+  function drawSunflower(fl,now){
+    const sw = fl.size*W;
+    const stemH = fl.stemH*H;
+    const bx = fl.x*W;
+    const by = H*.62;
+    const sway = Math.sin(now*fl.speed+fl.phase)*.04;
+
+    ctx.save();
+    ctx.translate(bx,by);
+    // stem
+    ctx.strokeStyle='#3a7018'; ctx.lineWidth=Math.max(2,sw*.12);
+    ctx.lineCap='round';
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.quadraticCurveTo(Math.sin(sway*2)*sw*.5,-stemH*.5,Math.sin(sway)*sw*.8,-stemH);
+    ctx.stroke();
+
+    // leaf
+    ctx.save();
+    ctx.translate(Math.sin(sway*.5)*sw*.3,-stemH*.45);
+    ctx.rotate(-.5+sway);
+    ctx.fillStyle='#3d8020';
+    ctx.beginPath(); ctx.ellipse(0,0,sw*.4,sw*.18,0,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+
+    // head position
+    const hx=Math.sin(sway)*sw*.8, hy=-stemH;
+    ctx.translate(hx,hy);
+    ctx.rotate(sway*.5);
+
+    // petals
+    const nPetals=12;
+    for(let i=0;i<nPetals;i++){
+      const a=(i/nPetals)*Math.PI*2;
+      const wiggle=Math.sin(now*.8+fl.phase+i)*.04;
+      ctx.save();
+      ctx.rotate(a+wiggle);
+      ctx.fillStyle=fl.color;
+      ctx.beginPath();
+      ctx.ellipse(0,-sw*.75,sw*.18,sw*.38,0,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+    // inner petals
+    for(let i=0;i<nPetals;i++){
+      const a=(i/nPetals)*Math.PI*2+(Math.PI/nPetals);
+      ctx.save(); ctx.rotate(a);
+      ctx.fillStyle='#E8A800'; ctx.globalAlpha=.6;
+      ctx.beginPath();
+      ctx.ellipse(0,-sw*.6,sw*.12,sw*.28,0,0,Math.PI*2);
+      ctx.fill(); ctx.restore();
+    }
+    // disc gradient
+    const dg=ctx.createRadialGradient(0,0,0,0,0,sw*.38);
+    dg.addColorStop(0,fl.disc); dg.addColorStop(.6,'#4a2200'); dg.addColorStop(1,'#2e1400');
+    ctx.fillStyle=dg; ctx.beginPath(); ctx.arc(0,0,sw*.38,0,Math.PI*2); ctx.fill();
+    // disc dots
+    ctx.fillStyle='rgba(120,60,0,0.5)';
+    for(let i=0;i<16;i++){
+      const da=(i/16)*Math.PI*2, dr=sw*.22;
+      ctx.beginPath();
+      ctx.arc(Math.cos(da)*dr,Math.sin(da)*dr,sw*.04,0,Math.PI*2);
+      ctx.fill();
+    }
+    for(let i=0;i<8;i++){
+      const da=(i/8)*Math.PI*2, dr=sw*.1;
+      ctx.beginPath();
+      ctx.arc(Math.cos(da)*dr,Math.sin(da)*dr,sw*.03,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  // Sky gradient
+  function drawSky(){
+    const g=ctx.createLinearGradient(0,0,0,H*.65);
+    g.addColorStop(0,'#5ba8d6');
+    g.addColorStop(.5,'#9dcfe8');
+    g.addColorStop(1,'#d0eccc');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H*.65);
+  }
+  function drawGround(){
+    const g=ctx.createLinearGradient(0,H*.62,0,H);
+    g.addColorStop(0,'#4A8A28'); g.addColorStop(.3,'#2E6018'); g.addColorStop(1,'#1E4010');
+    ctx.fillStyle=g; ctx.fillRect(0,H*.62,W,H);
+  }
+
+  function draw(ts){
+    const now=ts*.001;
+    ctx.clearRect(0,0,W,H);
+    drawSky(); drawSun();
+    drawCloud(W*.65,H*.1,120);
+    drawCloud(W*.25,H*.07,90);
+    drawGround();
+    flowers.sort((a,b)=>a.size-b.size);
+    flowers.forEach(fl=>drawSunflower(fl,now));
+    t++;
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* ══════════════════════════════════════════
+   SCENE 5 — GOLDEN FINALE CANVAS
+══════════════════════════════════════════ */
+(function(){
+  const c=document.getElementById('finale-canvas');
+  const ctx=c.getContext('2d');
+  let W,H,particles=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  resize(); window.addEventListener('resize',resize);
+
+  for(let i=0;i<80;i++){
+    particles.push({
+      x:Math.random(),y:Math.random()+Math.random(),
+      r:.5+Math.random()*2,
+      vx:(Math.random()-.5)*.0005,
+      vy:-(Math.random()*.001+.0003),
+      a:Math.random(),
+      hue:40+Math.random()*30
+    });
+  }
+
+  function draw(){
+    // golden bg
+    const g=ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,'#FFD700'); g.addColorStop(.5,'#FFA500'); g.addColorStop(1,'#FF8C00');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    // shimmer overlay
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.y<-.01){p.y=1.1;p.x=Math.random();}
+      p.a=.2+(.8*Math.abs(Math.sin(Date.now()*.001+p.x*10)));
+      ctx.beginPath();
+      ctx.arc(p.x*W,p.y*H,p.r,0,Math.PI*2);
+      ctx.fillStyle=`hsla(${p.hue},100%,90%,${p.a*.5})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ══════════════════════════════════════════
+   FALLING PETALS
+══════════════════════════════════════════ */
+(function(){
+  const symbols=['🌻','💛','✨','🌼','🌸','⭐'];
+  for(let i=0;i<18;i++){
+    const el=document.createElement('div');
+    el.className='petal';
+    el.textContent=symbols[i%symbols.length];
+    el.style.left=(Math.random()*95)+'%';
+    el.style.fontSize=(13+Math.random()*12)+'px';
+    el.style.animationDuration=(8+Math.random()*10)+'s';
+    el.style.animationDelay=(Math.random()*18)+'s';
+    document.body.appendChild(el);
+  }
+})();
+
+/* ══════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════ */
+(function(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const el=e.target;
+      const d=parseInt(el.dataset.d||0);
+      setTimeout(()=>el.classList.add('vis'),d);
+      obs.unobserve(el);
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.fu,.card,.poem-card').forEach(el=>obs.observe(el));
+
+  // poem lines stagger
+  const pObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      document.querySelectorAll('.poem-line').forEach((ln,i)=>{
+        setTimeout(()=>ln.classList.add('vis'),300+i*120);
+      });
+      pObs.unobserve(e.target);
+    });
+  },{threshold:.2});
+  const poem=document.getElementById('poem');
+  if(poem)pObs.observe(poem);
+})();
+</script>
+</body>
+</html>
